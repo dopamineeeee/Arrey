@@ -125,6 +125,7 @@ export let produtos = [
 
 //console.table(estoque);
 
-let esfoquefind = produtos.find((produto)=> produto.estoque <= 50);
+//let esfoquefind = produtos.find((produto)=> produto.estoque <= 50);
 
-console.log(esfoquefind);
+//console.log(esfoquefind);
+

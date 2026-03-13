@@ -1,5 +1,5 @@
 import { produtos } from "./produtos.js";
-console.table(produtos);
+//console.table(produtos);
 
 /* ****************************** INSTRUÇÕES ******************************* 
 
@@ -31,7 +31,17 @@ Data da entrega: até 19/03/2026 */
 
 // ******************************** EXERCÍCIOS *******************************
 
-// 1- Crie uma função que liste todos os produtos em estoque.
+// 1- Crie uma função que liste todos id's e os nomes dos produtos em estoque.
+
+function pegarNomeEId(produtos) {
+  return produtos.map(produto => ({
+    id: produto.id,
+    nome: produto.nome
+  }));
+}
+
+const resultado = pegarNomeEId(produtos);
+console.table(resultado);
 
 // 2- Crie uma função que liste todos os produtos em estoque, de acordo com a curva ABC (A, B ou C) selecionada pelo usuário.
 
