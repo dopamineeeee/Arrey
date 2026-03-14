@@ -45,15 +45,48 @@ console.table(resultado);
 
 // 2- Crie uma função que liste todos os produtos em estoque, de acordo com a curva ABC (A, B ou C) selecionada pelo usuário.
 
+function listarProdutosPorCurvaABC(curvaABC) {
+  return produtos.filter(produto => produto.curvaABC === curvaABC.toUpperCase());
+}
+
 // 3- Crie uma função que liste todos os produtos em estoque, de acordo com a rotatividade selecionada pelo usuário.
+
+function listarProdutosPorRotatividade(rotatividade) {
+  let produtoRotatividade = produtos.filter(produto => produto.rotatividade === rotatividade.toLowerCase());
+  return produtoRotatividade;
+}
+
+console.table(listarProdutosPorRotatividade("baixa"));
 
 // 4- Crie uma função que liste todos os produtos com base na seleção de rotatividade (alta, média ou baixa) e curva ABC (A, B ou C) pelo usuário.
 
+function listarcurvarotavatividade(rotatividade, curvaABC) {
+  let selecaoprodutos = produtos.filter((produto) => produto.rotatividade === rotatividade && produto.curva_abc === curvaABC);
+
+  return selecaoprodutos;
+
+}
+
+console.table(listarcurvarotavatividade("alta", "C"));
+
 // 5- Crie uma função que identifique quais produtos precisam ser repostos com base nos critérios de rotatividade e curva ABC mencionados acima.
+
+
 
 // 6- Crie uma função que calcule o valor total do estoque, considerando o preço de compra e a quantidade em estoque de cada produto.
 
 // 7- Crie uma função que aplique um desconto de 10% no preço de venda de todos os produtos de baixa rotatividade e curva C e exiba a nova lista de produtos com os preços atualizados.
+
+function promocaocurvacbaixa() {
+  let selecaoprodutos = produtos
+  .filter((produto) => produto.rotatividade === "baixa" && produto.curva_abc === "c")
+  .map((produto) =>({
+    ...produto, desconto: produto.preco_venda * 0.9
+  }));
+
+  return selecaoprodutos;
+}
+
 
 // 8- Crie uma função que permita ao usuário adicionar um novo produto ao estoque, solicitando as informações necessárias (nome, preço de compra, preço de venda, quantidade em estoque, rotatividade e curva ABC).
 
