@@ -90,6 +90,33 @@ function promocaocurvacbaixa() {
 
 // 8- Crie uma função que permita ao usuário adicionar um novo produto ao estoque, solicitando as informações necessárias (nome, preço de compra, preço de venda, quantidade em estoque, rotatividade e curva ABC).
 
+function adicionarnovoproduto(novoproduto){
+
+produtos.push(novoproduto)
+console.log("Produto adicionado com sucesso!");
+console.table(produtos);
+
+}
+
+adicionarnovoproduto({
+  id: produtos.length + 1,
+   nome: "crepe",
+    preco_venda : 10,
+     preco_compra: 5,
+      quantidade_estoque: 100,
+       rotatividade: "alta",
+        curva_abc: "A"});
+
+
+
 // 9- Crie uma função que permita ao usuário remover um produto do estoque, solicitando o id a ser removido.
 
+function deletarprodutoid(id){
+
+let produtobuscado = produtos.find((produto) => produto.id === id);
+return produtobuscado;
+
+}
+
+console.table(deletarprodutoid(48));
 // 10- Crie uma função que permita ao usuário atualizar as informações de um produto existente no estoque, solicitando o id do produto e as novas informações a serem atualizadas.
