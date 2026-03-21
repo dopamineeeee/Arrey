@@ -45,8 +45,9 @@ console.table(resultado);
 
 // 2- Crie uma função que liste todos os produtos em estoque, de acordo com a curva ABC (A, B ou C) selecionada pelo usuário.
 
-function listarProdutosPorCurvaABC(curvaABC) {
-  return produtos.filter(produto => produto.curvaABC === curvaABC.toUpperCase());
+function listarprodutosporcurvaabc(curva){
+  let produtosfiltrados= produtos.filter((produto)=> produto.curva_abc === curva);
+  console.table(produtosfiltrados);
 }
 
 // 3- Crie uma função que liste todos os produtos em estoque, de acordo com a rotatividade selecionada pelo usuário.
